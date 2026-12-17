@@ -9,20 +9,19 @@ function safeEqual(a: string, b: string): boolean {
   return crypto.subtle.timingSafeEqual(x, y);
 }
 
+/** True when `candidate` is the static MCP_TOKEN. Fails closed if the secret was never set. */
+export function matchesMcpToken(candidate: string | null | undefined, env: Env): boolean {
+  return !!env.MCP_TOKEN && !!candidate && safeEqual(candidate, env.MCP_TOKEN);
+}
+
 /**
- * MCP clients send `Authorization: Bearer <token>`. Browser-only routes (like the
- * X sign-in link) may pass `?key=<token>` instead, because a link can't set headers.
+ * For the non-MCP routes (X sign-in, export). Accepts `Authorization: Bearer <token>`,
+ * or `?key=<token>` when allowed, because a browser link can't set headers.
  */
 export function isAuthorized(req: Request, env: Env, allowQueryKey = false): boolean {
-  if (!env.MCP_TOKEN) return false; // fail closed if the secret was never set
   const header = req.headers.get("Authorization") ?? "";
-  const bearer = header.startsWith("Bearer ") ? header.slice(7).trim() : "";
-  if (bearer && safeEqual(bearer, env.MCP_TOKEN)) return true;
-  if (allowQueryKey) {
-    const key = new URL(req.url).searchParams.get("key");
-    if (key && safeEqual(key, env.MCP_TOKEN)) return true;
-  }
-  return false;
+  if (header.startsWith("Bearer ") && matchesMcpToken(header.slice(7).trim(), env)) return true;
+  return allowQueryKey && matchesMcpToken(new URL(req.url).searchParams.get("key"), env);
 }
 
 export function unauthorized(): Response {

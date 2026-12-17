@@ -11,6 +11,7 @@
     "db:migrate": "wrangler d1 migrations apply utils-mcp --remote"
   },
   "dependencies": {
+    "@cloudflare/workers-oauth-provider": "^1.4.2",
     "@modelcontextprotocol/server": "^2.4.0",
     "zod": "^4.6.7"
   },

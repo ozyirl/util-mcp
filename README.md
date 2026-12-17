@@ -57,7 +57,12 @@ claude mcp add --transport http --scope user utils https://utils-mcp.<sub>.worke
 ```
 
 The server is stateless and answers both the 2026-07-28 MCP protocol and older 2025 clients.
-Connectors in the claude.ai and ChatGPT apps need OAuth instead of a fixed token, which this server doesn't support yet.
+
+**OAuth clients** (ChatGPT app, or any client without a header option): give the client just the URL above.
+It discovers the OAuth server on its own, registering with CIMD or DCR. When you connect, an approval page on this
+Worker asks for your `MCP_TOKEN` once, and the client then gets its own revocable token. Header-based agents keep
+using `MCP_TOKEN` directly; both paths are checked by the same OAuth provider (`resolveExternalToken`).
+Setting up OAuth needs a KV namespace bound as `OAUTH_KV` (`npx wrangler kv namespace create OAUTH_KV`) and `PUBLIC_URL` in `wrangler.toml`.
 
 ## Add a module
 

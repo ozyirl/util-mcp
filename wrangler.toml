@@ -1,7 +1,11 @@
 name = "utils-mcp"
 main = "src/index.ts"
 compatibility_date = "2026-12-01"
-compatibility_flags = ["nodejs_compat"]
+compatibility_flags = ["nodejs_compat", "global_fetch_strictly_public"]
+
+[vars]
+# Public origin, used as the OAuth issuer and MCP resource. Override in .dev.vars for local dev.
+PUBLIC_URL = "https://utils-mcp.ozyftw17.workers.dev"
 
 # Bookmark sync every 6 hours. Each run pays X only for new bookmarks.
 [triggers]
@@ -12,6 +16,11 @@ binding = "DB"
 database_name = "utils-mcp"
 database_id = "b0f24762-5ce8-443c-b989-303381635504"
 migrations_dir = "migrations"
+
+# OAuth clients, grants and tokens (tokens are stored hashed).
+[[kv_namespaces]]
+binding = "OAUTH_KV"
+id = "26b640e1a6f84af88212f7d6e73fbd93"
 
 [observability]
 enabled = true
