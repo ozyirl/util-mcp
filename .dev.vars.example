@@ -1,0 +1,4 @@
+# Copy to .dev.vars for local `wrangler dev`. In production use `wrangler secret put`.
+MCP_TOKEN=generate-with-openssl-rand-hex-32
+X_CLIENT_ID=
+X_CLIENT_SECRET=
