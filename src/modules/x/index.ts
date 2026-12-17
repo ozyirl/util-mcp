@@ -95,7 +95,7 @@ export const xModule: Module = {
       {
         title: "Sync X bookmarks now",
         description:
-          "Fetch new bookmarks from the X API into this server. Runs automatically every 6 hours, so only call " +
+          "Fetch new bookmarks from the X API into this server. Runs automatically every 12 hours, so only call " +
           "this when the user asks for an immediate refresh. Costs X API credits for each new post fetched.",
         inputSchema: z.object({}),
         annotations: { readOnlyHint: false, openWorldHint: true, idempotentHint: true },

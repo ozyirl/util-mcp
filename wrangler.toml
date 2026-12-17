@@ -7,9 +7,9 @@ compatibility_flags = ["nodejs_compat", "global_fetch_strictly_public"]
 # Public origin, used as the OAuth issuer and MCP resource. Override in .dev.vars for local dev.
 PUBLIC_URL = "https://utils-mcp.ozyftw17.workers.dev"
 
-# Bookmark sync every 6 hours. Each run pays X only for new bookmarks.
+# Bookmark sync every 12 hours (00:00 and 12:00 UTC). Each run pays X only for new bookmarks.
 [triggers]
-crons = ["0 */6 * * *"]
+crons = ["0 */12 * * *"]
 
 [[d1_databases]]
 binding = "DB"

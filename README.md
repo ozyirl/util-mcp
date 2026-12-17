@@ -10,7 +10,7 @@ Each group of tools is a **module** in `src/modules/`. The first module is X boo
 | `x_bookmarks_search` | Search or list stored bookmarks by text or @handle | No (reads D1) |
 | `x_bookmarks_get` | Full stored data for one bookmarked post | No |
 | `x_bookmarks_status` | Connected account, number stored, last sync result | No |
-| `x_bookmarks_sync` | Fetch new bookmarks now (also runs every 6 h by cron) | Yes, only for new posts |
+| `x_bookmarks_sync` | Fetch new bookmarks now (also runs every 12 h by cron) | Yes, only for new posts |
 
 ## Deploy
 
