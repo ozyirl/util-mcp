@@ -10,7 +10,7 @@ crons = ["0 */6 * * *"]
 [[d1_databases]]
 binding = "DB"
 database_name = "utils-mcp"
-database_id = "REPLACE_WITH_ID_FROM_wrangler_d1_create"
+database_id = "b0f24762-5ce8-443c-b989-303381635504"
 migrations_dir = "migrations"
 
 [observability]
